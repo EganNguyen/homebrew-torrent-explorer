@@ -12,6 +12,15 @@ cask "torrent-explorer" do
 
   app "torrentexplorer.app"
 
+  # Homebrew quarantines cask downloads. This build is ad-hoc signed (not
+  # notarized), so the flag would block the first launch. Remove it from the
+  # copy Homebrew just installed; nothing else is changed.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/torrentexplorer.app"],
+                   sudo: false
+  end
+
   caveats <<~EOS
     This build is ad-hoc signed, not notarized. If macOS blocks it on first
     launch, allow it once in System Settings -> Privacy & Security -> Open Anyway,
