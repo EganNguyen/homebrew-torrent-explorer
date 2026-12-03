@@ -1,6 +1,6 @@
 cask "torrent-explorer" do
-  version "0.3.1"
-  sha256 "dc7bc0464e1e1e138dfe1a4f33d24780d18f2f9dd3612ce3b6377a4c3086e5e6"
+  version "0.4.0"
+  sha256 "6533a02b448ccb1d57488d6ba19e23f0c242064c601d10806b167a6db5789aed"
 
   url "https://github.com/EganNguyen/torrent-explorer-release/releases/download/v#{version}/TorrentExplorer-macos-arm64.dmg"
   name "Torrent Explorer"
